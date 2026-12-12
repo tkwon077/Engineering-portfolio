@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Group Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--
+  Typeface note: Northeastern's primary brand typeface, FF Real Head, is a
+  licensed commercial font and isn't available to embed here. Per NU's own
+  brand guidance, Lato is the approved fallback for digital platforms when
+  Real Head can't be used, so that's what this site loads (with a system
+  sans-serif fallback if the page is ever viewed offline). If your program
+  has a Real Head web-font license, swap the <link> below for your kit and
+  update --font in the CSS.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Northeastern University brand palette */
+    --nu-red: #C8102E;
+    --nu-red-dark: #A50D26;
+    --nu-black: #000000;
+    --nu-white: #FFFFFF;
+    --nu-canvas: #F6F6F4;
+    --nu-cool-black: #1E2028;
+    --gray-900: #17191F;
+    --gray-800: #1E2028;
+    --gray-700: #49494D;
+    --gray-500: #9B9C9E;
+    --gray-300: #E0E0E0;
+    --gray-200: #EBEBEB;
+    --gray-100: #F5F5F5;
+
+    --text: var(--nu-cool-black);
+    --muted: var(--gray-700);
+    --bg: var(--nu-white);
+    --bg-soft: var(--nu-canvas);
+    --font: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-weight: 400;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2 {
+    font-family: var(--font);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--nu-cool-black);
+    margin: 0;
+  }
+  a { color: var(--nu-red); }
+  .eyebrow {
+    display: inline-block;
+    color: var(--nu-red);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: saturate(180%) blur(10px);
+    -webkit-backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--nu-cool-black);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  nav a:hover { color: var(--nu-red); background: var(--gray-100); }
+  nav a.active { color: var(--nu-white); background: var(--nu-red); }
+  .hero {
+    min-height: 68vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+    padding: 4rem 1.5rem 4.5rem;
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+  }
+  .hero .eyebrow { color: #FF7A8C; }
+  .hero h1 {
+    color: #fff;
+    font-weight: 900;
+    font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+    max-width: 900px;
+  }
+  .hero .team {
+    margin-top: 1.1rem;
+    font-size: 1.1rem;
+    color: var(--gray-200);
+  }
+  .hero .class-info {
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    color: var(--gray-500);
+  }
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+    scroll-margin-top: 4.5rem;
+  }
+  .section h2 {
+    font-size: 2rem;
+    margin-bottom: 1.1rem;
+  }
+  .section p {
+    color: var(--text);
+    font-size: 1.05rem;
+  }
+  .split {
+    display: flex;
+    align-items: center;
+    gap: 3.5rem;
+  }
+  .split.reverse { flex-direction: row-reverse; }
+  .split-image, .split-content { flex: 1 1 0; min-width: 280px; }
+  .split-image img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px -20px rgba(23,25,31,0.35);
+  }
+  .tick-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .tick-list li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.9rem;
+    font-size: 1.05rem;
+  }
+  .tick-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.35em;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 4px;
+    background: var(--nu-red);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/70% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/70% no-repeat;
+  }
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+  .step-number {
+    display: inline-block;
+    color: var(--nu-red);
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+  }
+  .stacked { text-align: center; background: var(--bg-soft); max-width: none; }
+  .stacked .centered-text {
+    max-width: 760px;
+    margin: 0 auto 2.25rem auto;
+  }
+  .wide-image {
+    width: 100%;
+    max-width: 1000px;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px -20px rgba(23,25,31,0.35);
+  }
+  .centered-heading { text-align: center; }
+  h2.centered-heading { margin-bottom: 2.5rem; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+  .gallery-item-frame {
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px -20px rgba(23,25,31,0.35);
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item figcaption {
+    margin-top: 0.6rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-style: italic;
+  }
+  footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: var(--nu-cool-black);
+    color: var(--gray-500);
+    font-size: 0.88rem;
+  }
+  footer .mark { color: var(--nu-red); }
+  footer a { color: var(--gray-300); }
+  .team-intro { margin-bottom: 2.5rem !important; }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.75rem;
+  }
+  .team-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .team-card:hover {
+    box-shadow: 0 20px 40px -20px rgba(23,25,31,0.35);
+    transform: translateY(-3px);
+  }
+  .team-card-frame {
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 1rem auto;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 12px 24px -12px rgba(23,25,31,0.4);
+  }
+  .team-card-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .team-card-name { font-weight: 700; font-size: 1.05rem; }
+  .team-card-role { color: var(--muted); font-size: 0.88rem; margin-top: 0.15rem; }
+  .team-card-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: var(--nu-red);
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+  .back-link {
+    display: inline-block;
+    margin: 1.5rem 0 0 1.5rem;
+    color: var(--nu-cool-black);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .back-link:hover { color: var(--nu-red); }
+  .about-hero { min-height: 46vh; }
+  .about-hero .eyebrow { color: #FF7A8C; }
+  .about-hero h1 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
+  .shoutout-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .shoutout-list li {
+    background: var(--bg-soft);
+    border-radius: 14px;
+    padding: 1.1rem 1.4rem;
+    font-size: 1.02rem;
+    position: relative;
+    padding-left: 2.6rem;
+  }
+  .shoutout-list li::before {
+    content: "\201C";
+    position: absolute;
+    left: 1.1rem;
+    top: 0.7rem;
+    color: var(--nu-red);
+    font-size: 1.6rem;
+    font-weight: 900;
+    line-height: 1;
+    font-family: Georgia, serif;
+  }
+  @media (max-width: 720px) {
+    .split, .split.reverse { flex-direction: column; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    nav { gap: 0; }
+  }
+
+  /* Speed Sensor page */
+  .stacked .tick-list { max-width: 620px; margin: 0 auto; text-align: left; }
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+  .step-card {
+    background: var(--bg-soft);
+    border-radius: 16px;
+    padding: 1.6rem 1.75rem 1.75rem;
+  }
+  .step-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--nu-cool-black);
+  }
+  .step-card p { margin: 0; font-size: 1rem; }
+  .band { background: var(--bg-soft); }
+  .heading-block { text-align: center; margin-bottom: 2.5rem; }
+  .heading-block h2 { margin-bottom: 0; }
+  .video-frame { display: flex; justify-content: center; }
+  .video-frame video {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    aspect-ratio: 536 / 954;
+    border-radius: 16px;
+    background: #000;
+    box-shadow: 0 20px 40px -20px rgba(23,25,31,0.35);
+  }
+  @media (max-width: 720px) {
+    .step-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Pico 2 and Group Project pages */
+  img { max-width: 100%; }
+  .page-hero { min-height: 60vh; background-color: var(--nu-cool-black); }
+  .section-head { max-width: 780px; margin-bottom: 2.4rem; }
+  .section-head h2 { margin-bottom: 0.7rem; }
+  .section p.lede { font-size: 1.15rem; color: var(--muted); margin: 0; }
+  .two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 2.75rem;
+    align-items: start;
+    margin-bottom: 2.75rem;
+  }
+  .explain h3, .side-card h3, .sub-head h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--nu-cool-black);
+  }
+  .explain p { margin: 0 0 1rem; }
+  .explain h3:not(:first-child) { margin-top: 1.6rem; }
+  .explain ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .explain li { margin-bottom: 0.45rem; font-size: 1.05rem; }
+  .side-card {
+    background: var(--bg-soft);
+    border-radius: 16px;
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
+  .band .side-card, .band .step-card, .band .readings-wrap { background: var(--nu-white); }
+  .pin-list { list-style: none; margin: 0; padding: 0; }
+  .pin-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--gray-200);
+    font-size: 0.97rem;
+  }
+  .pin-list li:last-child { border-bottom: 0; }
+  .pin-list .to { font-weight: 700; text-align: right; }
+  .side-card .note { font-size: 0.9rem; color: var(--muted); margin: 0.9rem 0 0; }
+  .plain-list { margin: 0; padding-left: 1.2rem; }
+  .plain-list li { margin-bottom: 0.5rem; }
+  .sub-head { margin: 0.5rem 0 1.1rem; max-width: 780px; }
+  .sub-head p { margin: 0; }
+  .sub-gap { height: 1.25rem; }
+
+  a.link-card { display: block; text-decoration: none; color: inherit; transition: box-shadow 0.25s ease, transform 0.25s ease; }
+  a.link-card:hover { box-shadow: 0 20px 40px -24px rgba(23,25,31,0.35); transform: translateY(-3px); }
+  a.link-card:focus-visible { outline: 3px solid var(--nu-red); outline-offset: 3px; }
+
+  .fill {
+    display: inline-block;
+    background: #FFF4D6;
+    color: #6B4A00;
+    border: 1.5px dashed #D9A93F;
+    border-radius: 6px;
+    padding: 0.05rem 0.5rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.5;
+  }
+  h2 .fill { font-size: 1.05rem; vertical-align: middle; }
+  .hero .fill { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.55); }
+
+  .code-block {
+    margin: 0 0 2.5rem;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #1E2028;
+    box-shadow: 0 20px 40px -24px rgba(23,25,31,0.45);
+  }
+  .code-block figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1.15rem;
+    background: #17191F;
+    color: #D9DCE3;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .code-block figcaption span { color: #9AA1B0; font-weight: 400; }
+  .code-block pre {
+    margin: 0;
+    padding: 1.1rem 1.25rem 1.3rem;
+    overflow: auto;
+    max-height: 38rem;
+    color: #E6E8EE;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    tab-size: 4;
+  }
+  .code-block .c, .code-block .c1, .code-block .ch, .code-block .cm { color: #949BAA; font-style: italic; }
+  .code-block .k, .code-block .kn, .code-block .kd, .code-block .ow { color: #FF8FA3; }
+  .code-block .kc, .code-block .m, .code-block .mi, .code-block .mf, .code-block .mh { color: #F9C97C; }
+  .code-block .s, .code-block .s1, .code-block .s2, .code-block .sd, .code-block .se, .code-block .sa { color: #A6E3A1; }
+  .code-block .nf, .code-block .fm { color: #8AB4F8; }
+  .code-block .nb, .code-block .bp { color: #C9B1FF; }
+  .code-block .more { display: none; }
+  .js .code-block.long:not(.open) pre {
+    max-height: 25rem;
+    overflow-y: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+    mask-image: linear-gradient(180deg, #000 70%, transparent);
+  }
+  .js .code-block.long.open pre { max-height: none; }
+  .js .code-block.long .more {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 0;
+    border-top: 1px solid #2C2F3A;
+    background: #17191F;
+    color: #FF8FA3;
+    font: 700 0.92rem var(--font);
+    cursor: pointer;
+  }
+  .js .code-block.long .more:hover { color: #FFFFFF; }
+  .js .code-block.long .more:focus-visible { outline: 3px solid #FF8FA3; outline-offset: -3px; }
+
+  .readings-wrap {
+    overflow-x: auto;
+    background: var(--bg-soft);
+    border-radius: 14px;
+    margin: 0 0 1.1rem;
+  }
+  .readings { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+  .readings th, .readings td { text-align: left; padding: 0.7rem 1rem; border-bottom: 1px solid var(--gray-200); }
+  .readings tr:last-child td { border-bottom: 0; }
+  .readings th { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+  .photo-set { margin-top: 0.25rem; }
+  .photo-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+  .photo-grid figure { margin: 0; flex: 0 1 330px; }
+  .photo-grid a {
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--gray-200);
+    box-shadow: 0 20px 40px -24px rgba(23,25,31,0.35);
+  }
+  .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.4s ease; }
+  .photo-grid a:hover img { transform: scale(1.04); }
+  .photo-placeholder, .video-placeholder {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    text-align: center;
+    min-height: 170px;
+    padding: 1.5rem;
+    border: 2px dashed var(--gray-300);
+    border-radius: 16px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .photo-placeholder strong, .video-placeholder strong { color: var(--nu-cool-black); font-size: 1.02rem; }
+  .photo-placeholder code, .video-placeholder code { font-size: 0.85rem; background: var(--gray-100); padding: 0.05rem 0.35rem; border-radius: 4px; }
+  .band .photo-placeholder code, .band .video-placeholder code { background: var(--nu-white); }
+  .photo-set.empty .photo-grid { display: none; }
+  .photo-set.empty .photo-placeholder { display: flex; }
+
+  .video-box { display: flex; justify-content: center; margin: 0 0 2.5rem; }
+  .video-box video {
+    display: block;
+    width: auto;
+    height: auto;
+    min-width: min(100%, 320px);
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 16px;
+    background: #000;
+    box-shadow: 0 20px 40px -20px rgba(23,25,31,0.35);
+  }
+  .video-box.empty video { display: none; }
+  .video-box.empty .video-placeholder { display: flex; width: 100%; }
+
+  .timeline {
+    list-style: none;
+    margin: 2.75rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: relative;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: var(--gray-300);
+  }
+  .timeline a { display: block; text-align: center; text-decoration: none; color: inherit; padding: 0 0.4rem; }
+  .timeline .dot {
+    position: relative;
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: 0 auto 0.75rem;
+    border-radius: 50%;
+    background: var(--nu-white);
+    border: 3px solid var(--nu-red);
+  }
+  .timeline li:last-child .dot { background: var(--nu-red); }
+  .timeline .t-label { display: block; font-weight: 700; }
+  .timeline a:hover .t-label { color: var(--nu-red); }
+  .timeline .t-date { display: block; margin-top: 0.35rem; }
+  .timeline .fill { font-size: 0.8rem; }
+
+  @media (max-width: 860px) {
+    .two-col { grid-template-columns: 1fr; gap: 1.75rem; }
+  }
+  @media (max-width: 720px) {
+    nav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { flex: 0 0 auto; }
+    .section { padding: 3.75rem 1rem; }
+    .section h2 { font-size: 1.7rem; }
+    .code-block pre { font-size: 0.8rem; }
+  }
+  @media (max-width: 560px) {
+    .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
+    .timeline::before { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a.link-card, .photo-grid img { transition: none; }
+    a.link-card:hover { transform: none; }
+    .photo-grid a:hover img { transform: none; }
+  }
+
+
+  /* Pico 2 page */
+  .media-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.75rem;
+    align-items: start;
+    margin-bottom: 2.75rem;
+  }
+  .media-split .code-block { margin-top: 1.5rem; margin-bottom: 0; }
+  .photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+  .photos figure { margin: 0; flex: 0 1 230px; }
+  .photos figure.landscape { flex-basis: 520px; }
+  .photos figure.solo { flex-basis: 330px; }
+  .photos a {
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--gray-200);
+    box-shadow: 0 20px 40px -24px rgba(23,25,31,0.4);
+  }
+  .photos img { display: block; width: 100%; height: auto; transition: transform 0.4s ease; }
+  .photos a:hover img { transform: scale(1.03); }
+  .photos figcaption { margin-top: 0.65rem; font-size: 0.93rem; line-height: 1.45; color: var(--muted); text-align: center; }
+  .photos .missing { display: none; }
+
+  .readings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 0 0 2rem; }
+  .reading-card { background: var(--nu-white); border-radius: 14px; padding: 1.2rem 1.35rem 1.35rem; }
+  .reading-card h4 { margin: 0 0 0.75rem; font-size: 1.05rem; font-weight: 700; color: var(--nu-cool-black); }
+  .reading-vals { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; margin-bottom: 0.9rem; }
+  .reading-vals span { display: block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .reading-vals strong { font-size: 1.12rem; font-weight: 700; color: var(--nu-cool-black); font-variant-numeric: tabular-nums; }
+  .reading-card img { display: block; max-width: 100%; height: auto; border: 1px solid var(--gray-200); border-radius: 8px; }
+  .reading-note { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0 0; }
+
+  .case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0 0 2rem; }
+  .case-card { background: var(--nu-white); border-radius: 14px; padding: 1.25rem 1.35rem; }
+  .case-card h4 { margin: 0 0 0.45rem; font-size: 1.05rem; font-weight: 700; color: var(--nu-cool-black); }
+  .case-card p { margin: 0; font-size: 1rem; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .media-split { grid-template-columns: 1fr; gap: 1.75rem; }
+    .readings-grid, .case-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photos img { transition: none; }
+    .photos a:hover img { transform: none; }
+  }
+
+
+  /* layout for the word-for-word version */
+  .section-head .lede { white-space: normal; }
+  .sub-head h3, .col-head { margin: 0 0 0.75rem; font-size: 1.2rem; font-weight: 700; color: var(--nu-cool-black); }
+  .sub-head { margin-top: 2.75rem; }
+  .section-head + .sub-head { margin-top: 0; }
+  .media-split .col .code-block { margin: 0; }
+  .media-split > * { min-width: 0; }
+  .readings-wrap { max-width: 820px; }
+  .sub-head + .photos { justify-content: flex-start; }
+  .media-split.split-code { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  .split-code .code-block pre { font-size: 0.82rem; }
+  @media (max-width: 860px) { .media-split, .media-split.split-code { grid-template-columns: minmax(0, 1fr); } }
+  .how-block { max-width: 780px; }
+  .how-block p { margin: 0 0 1rem; }
+  .readings-table { width: 100%; border-collapse: collapse; background: var(--nu-white); border-radius: 14px; overflow: hidden; }
+  .readings-table th, .readings-table td { text-align: left; vertical-align: middle; padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--gray-200); }
+  .readings-table tr:last-child td { border-bottom: 0; }
+  .readings-table th { font-size: 0.95rem; font-weight: 700; color: var(--muted); background: var(--gray-100); }
+  .readings-table td:first-child { width: 36%; font-weight: 700; color: var(--nu-cool-black); }
+  .readings-table img { display: block; max-width: 100%; height: auto; border: 1px solid var(--gray-200); border-radius: 8px; }
+  @media (max-width: 640px) {
+    .readings-table thead { display: none; }
+    .readings-table, .readings-table tbody, .readings-table tr, .readings-table td { display: block; width: 100%; }
+    .readings-table td:first-child { width: auto; padding-bottom: 0.35rem; border-bottom: 0; }
+    .readings-table tr { border-bottom: 1px solid var(--gray-200); }
+    .readings-table tr:last-child { border-bottom: 0; }
+  }
+
+
+  /* Group Project page */
+  .photos.row { flex-wrap: nowrap; justify-content: flex-start; }
+  .photos.row figure { flex-grow: 0; flex-shrink: 1; }
+  .final-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; max-width: 900px; }
+  .final-grid figure { margin: 0; }
+  .final-grid a { display: block; border-radius: 14px; overflow: hidden; background: var(--gray-200); box-shadow: 0 20px 40px -24px rgba(23,25,31,0.4); }
+  .final-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.4s ease; }
+  .final-grid a:hover img { transform: scale(1.03); }
+  .design-figure { margin: 0; max-width: 820px; }
+  .design-figure a { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 40px -24px rgba(23,25,31,0.4); }
+  .design-figure img { display: block; width: 100%; height: auto; }
+  .lede-plain { font-size: 1.15rem; color: var(--text); max-width: 780px; margin: 0; }
+  .code-block.full pre { max-height: none; overflow: visible; white-space: pre-wrap; font-size: 0.82rem; }
+  .code-block.full .ln { display: block; padding-left: calc(var(--i) + 4ch); text-indent: calc(-1 * (var(--i) + 4ch)); overflow-wrap: anywhere; }
+  .timeline.plain .dot { margin-bottom: 0.65rem; }
+  @media (max-width: 760px) {
+    .photos.row { flex-wrap: wrap; justify-content: center; }
+    .final-grid { grid-template-columns: minmax(0, 1fr); }
+    .code-block.full pre { font-size: 0.74rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .final-grid img { transition: none; }
+    .final-grid a:hover img { transform: none; }
+  }
+
+</style>
+<script>
+    document.documentElement.classList.add('js');
+    function photoMissing(img) {
+      var set = img.closest('.photo-set');
+      var fig = img.closest('figure');
+      if (fig) fig.remove();
+      if (set && !set.querySelector('figure')) set.classList.add('empty');
+    }
+    function videoMissing(video) {
+      var box = video.closest('.video-box');
+      if (box) box.classList.add('empty');
+    }
+
+    function figureMissing(img) {
+      var fig = img.closest('figure');
+      if (fig) fig.classList.add('missing');
+    }
+</script>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#overview" data-section="overview">Overview</a>
+    <a href="#checkpoint-0" data-section="checkpoint-0">Checkpoint 0</a>
+    <a href="#checkpoint-1" data-section="checkpoint-1">Checkpoint 1</a>
+    <a href="#checkpoint-2" data-section="checkpoint-2">Checkpoint 2</a>
+    <a href="#final-showcase" data-section="final-showcase">Final Showcase</a>
+  </nav>
+
+  <header class="hero page-hero" style="background-image: linear-gradient(180deg, rgba(23,25,31,0.35) 0%, rgba(23,25,31,0.55) 55%, rgba(23,25,31,0.92) 100%), url('assets/group_final_1.jpg');">
+    <span class="eyebrow">PROJECT PORTFOLIO</span>
+    <h1>Group Project</h1>
+    <div class="team">Group Members A, B, and C</div>
+    <div class="class-info">GE1501  •  Fall semester 2026</div>
+  </header>
+
+    <section id="overview" class="section">
+      <div class="section-head">
+        <span class="eyebrow">OVERVIEW</span>
+        <h2>What we built</h2>
+        <p class="lede-plain">We built an anti-theft box to prevent any your valuables from being stolen. The basic main function of the box is that it has a built-in alarm that activates when the box is lifted off the ground and an indicator light also goes off.</p>
+      </div>
+      <div class="sub-head"><h3>Timeline</h3></div>
+      <ol class="timeline plain">
+        <li><a href="#checkpoint-0"><span class="dot"></span><span class="t-label">Checkpoint 0</span></a></li>
+        <li><a href="#checkpoint-1"><span class="dot"></span><span class="t-label">Checkpoint 1</span></a></li>
+        <li><a href="#checkpoint-2"><span class="dot"></span><span class="t-label">Checkpoint 2</span></a></li>
+        <li><a href="#final-showcase"><span class="dot"></span><span class="t-label">Final Showcase</span></a></li>
+      </ol>
+    </section>
+
+    <div class="band">
+    <section id="checkpoint-0" class="section">
+      <div class="section-head">
+        <span class="eyebrow">CHECKPOINT 0</span>
+        <h2>Checkpoint 0: Initial ideas and plans for the project</h2>
+      </div>
+      <div class="how-block">
+        <h3 class="col-head">What we did</h3>
+        <p>For this checkpoint we formed and group and had an initial discussion on what are group project should be. After we decided on the anti-theft box, we planned which components we would use when making the box.</p>
+      </div>
+    </section>
+    </div>
+
+    <section id="checkpoint-1" class="section">
+      <div class="section-head">
+        <span class="eyebrow">CHECKPOINT 1</span>
+        <h2>Checkpoint 1: Component plan and initial designs</h2>
+      </div>
+      <div class="how-block">
+        <h3 class="col-head">What we did</h3>
+        <p>For this checkpoint we decided on which component would belong to each group member and were in charge of. In addition, we also made a hand-drawn plan of a flowchart for the logic behind our code, and each member also made an initial design of what the box should look like and where each component would fit in the box.</p>
+      </div>
+      <div class="sub-head"><h3>Checkpoint 1 photos</h3></div>
+      <div class="photos row">
+          <figure style="flex-basis: 364px"><a href="assets/group_cp1_1.png" target="_blank" rel="noopener"><img src="assets/group_cp1_1.png" alt="Our final design for the anti-theft box" loading="lazy" onerror="figureMissing(this)"></a>
+            <figcaption>Our final design for the anti-theft box</figcaption>
+          </figure>
+          <figure style="flex-basis: 312px"><a href="assets/group_cp1_2.jpg" target="_blank" rel="noopener"><img src="assets/group_cp1_2.jpg" alt="Our groups flowchart for the logic behind the code" loading="lazy" onerror="figureMissing(this)"></a>
+            <figcaption>Our groups flowchart for the logic behind the code</figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <div class="band">
+    <section id="checkpoint-2" class="section">
+      <div class="section-head">
+        <span class="eyebrow">CHECKPOINT 2</span>
+        <h2>Checkpoint 2: Wiring and code test log</h2>
+      </div>
+      <div class="how-block">
+        <h3 class="col-head">What we did</h3>
+        <p>For this checkpoint our team made an initial wiring diagram plan for which pin number each component will be connected. We also ran our code multiple to times to write down and fix and bugs or errors our code had.</p>
+      </div>
+      <div class="sub-head"><h3>Checkpoint 2 photos</h3></div>
+      <div class="photos row">
+          <figure style="flex-basis: 415px"><a href="assets/group_cp2_1.jpg" target="_blank" rel="noopener"><img src="assets/group_cp2_1.jpg" alt="Wiring diagram" loading="lazy" onerror="figureMissing(this)"></a>
+            <figcaption>Wiring diagram</figcaption>
+          </figure>
+          <figure style="flex-basis: 703px"><a href="assets/group_cp2_2.png" target="_blank" rel="noopener"><img src="assets/group_cp2_2.png" alt="Our team’s code test logs" loading="lazy" onerror="figureMissing(this)"></a>
+            <figcaption>Our team’s code test logs</figcaption>
+          </figure>
+      </div>
+    </section>
+    </div>
+
+    <section id="final-showcase" class="section">
+      <div class="section-head">
+        <span class="eyebrow">FINAL SHOWCASE</span>
+        <h2>Jiberish’s anti-theft box</h2>
+      </div>
+      <div class="sub-head"><h3>Final AutoCAD design</h3></div>
+      <figure class="design-figure"><a href="assets/group_final_design.png" target="_blank" rel="noopener"><img src="assets/group_final_design.png" alt="Final AutoCAD design" loading="lazy" onerror="figureMissing(this)"></a></figure>
+
+      <div class="sub-head"><h3>Final Showcase photos</h3></div>
+      <div class="final-grid">
+        <figure><a href="assets/group_final_1.jpg" target="_blank" rel="noopener"><img src="assets/group_final_1.jpg" alt="Jiberish’s anti-theft box, photo 1" loading="lazy" onerror="figureMissing(this)"></a></figure>
+        <figure><a href="assets/group_final_2.jpg" target="_blank" rel="noopener"><img src="assets/group_final_2.jpg" alt="Jiberish’s anti-theft box, photo 2" loading="lazy" onerror="figureMissing(this)"></a></figure>
+        <figure><a href="assets/group_final_3.jpg" target="_blank" rel="noopener"><img src="assets/group_final_3.jpg" alt="Jiberish’s anti-theft box, photo 3" loading="lazy" onerror="figureMissing(this)"></a></figure>
+        <figure><a href="assets/group_final_4.jpg" target="_blank" rel="noopener"><img src="assets/group_final_4.jpg" alt="Jiberish’s anti-theft box, photo 4" loading="lazy" onerror="figureMissing(this)"></a></figure>
+      </div>
+
+      <div class="sub-head"><h3>Final project code</h3></div>
+      <figure class="code-block full"><pre><code><span class="ln" style="--i: 0ch"><span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pin</span><span class="p">,</span> <span class="n">I2C</span></span><span class="ln" style="--i: 0ch"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 0ch"><span class="n">obstacle_module</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">IN</span><span class="p">)</span> <span class="c1"># assigned pins for components</span></span><span class="ln" style="--i: 0ch"><span class="n">buzzer</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span></span><span class="ln" style="--i: 0ch"><span class="n">green</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span></span><span class="ln" style="--i: 0ch"><span class="n">red</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span></span><span class="ln" style="--i: 0ch"><span class="n">switch</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">PULL_UP</span><span class="p">)</span></span><span class="ln" style="--i: 0ch"><span class="n">BLINK_MS</span> <span class="o">=</span> <span class="mi">250</span> <span class="c1"># red led blink speed milliseconds</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 0ch"><span class="c1"># LCD code (derived from pico 3 assignment + AI)</span></span><span class="ln" style="--i: 0ch"><span class="n">i2c</span> <span class="o">=</span> <span class="n">I2C</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">sda</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">scl</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">freq</span><span class="o">=</span><span class="mi">100000</span><span class="p">)</span></span><span class="ln" style="--i: 0ch"><span class="n">devices</span> <span class="o">=</span> <span class="n">i2c</span><span class="o">.</span><span class="n">scan</span><span class="p">()</span></span><span class="ln" style="--i: 0ch"><span class="nb">print</span><span class="p">(</span><span class="s2">"I2C devices found:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">hex</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">devices</span><span class="p">])</span></span><span class="ln" style="--i: 0ch"><span class="k">if</span> <span class="ow">not</span> <span class="n">devices</span><span class="p">:</span></span><span class="ln" style="--i: 4ch">    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"No LCD found - check SDA/SCL wiring"</span><span class="p">)</span></span><span class="ln" style="--i: 0ch"><span class="n">ADDR</span> <span class="o">=</span> <span class="n">devices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span><span class="ln" style="--i: 0ch"><span class="n">BACKLIGHT</span> <span class="o">=</span> <span class="mh">0x08</span></span><span class="ln" style="--i: 0ch"><span class="n">ENABLE</span> <span class="o">=</span> <span class="mh">0x04</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 0ch"><span class="k">def</span><span class="w"> </span><span class="nf">write4</span><span class="p">(</span><span class="n">bits</span><span class="p">):</span></span><span class="ln" style="--i: 4ch">    <span class="n">i2c</span><span class="o">.</span><span class="n">writeto</span><span class="p">(</span><span class="n">ADDR</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">bits</span> <span class="o">|</span> <span class="n">BACKLIGHT</span> <span class="o">|</span> <span class="n">ENABLE</span><span class="p">]))</span></span><span class="ln" style="--i: 4ch">    <span class="n">time</span><span class="o">.</span><span class="n">sleep_us</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="n">i2c</span><span class="o">.</span><span class="n">writeto</span><span class="p">(</span><span class="n">ADDR</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">bits</span> <span class="o">|</span> <span class="n">BACKLIGHT</span><span class="p">]))</span></span><span class="ln" style="--i: 4ch">    <span class="n">time</span><span class="o">.</span><span class="n">sleep_us</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 0ch"><span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="n">byte</span><span class="p">,</span> <span class="n">mode</span><span class="p">):</span></span><span class="ln" style="--i: 4ch">    <span class="n">write4</span><span class="p">((</span><span class="n">byte</span> <span class="o">&amp;</span> <span class="mh">0xF0</span><span class="p">)</span> <span class="o">|</span> <span class="n">mode</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="n">write4</span><span class="p">(((</span><span class="n">byte</span> <span class="o">&lt;&lt;</span> <span class="mi">4</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xF0</span><span class="p">)</span> <span class="o">|</span> <span class="n">mode</span><span class="p">)</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 0ch"><span class="k">def</span><span class="w"> </span><span class="nf">command</span><span class="p">(</span><span class="n">c</span><span class="p">):</span></span><span class="ln" style="--i: 4ch">    <span class="n">send</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="n">time</span><span class="o">.</span><span class="n">sleep_ms</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 0ch"><span class="k">def</span><span class="w"> </span><span class="nf">lcd_start</span><span class="p">():</span></span><span class="ln" style="--i: 4ch">    <span class="n">time</span><span class="o">.</span><span class="n">sleep_ms</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span></span><span class="ln" style="--i: 8ch">        <span class="n">write4</span><span class="p">(</span><span class="mh">0x30</span><span class="p">)</span></span><span class="ln" style="--i: 8ch">        <span class="n">time</span><span class="o">.</span><span class="n">sleep_ms</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="n">write4</span><span class="p">(</span><span class="mh">0x20</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="n">command</span><span class="p">(</span><span class="mh">0x28</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="n">command</span><span class="p">(</span><span class="mh">0x0C</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="n">command</span><span class="p">(</span><span class="mh">0x06</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="n">command</span><span class="p">(</span><span class="mh">0x01</span><span class="p">)</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 0ch"><span class="k">def</span><span class="w"> </span><span class="nf">lcd_print</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">row</span><span class="p">):</span></span><span class="ln" style="--i: 4ch">    <span class="k">if</span> <span class="n">row</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span></span><span class="ln" style="--i: 8ch">        <span class="n">command</span><span class="p">(</span><span class="mh">0x80</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="k">else</span><span class="p">:</span></span><span class="ln" style="--i: 8ch">        <span class="n">command</span><span class="p">(</span><span class="mh">0xC0</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="n">padded</span> <span class="o">=</span> <span class="p">(</span><span class="n">text</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">*</span> <span class="mi">16</span><span class="p">)[:</span><span class="mi">16</span><span class="p">]</span></span><span class="ln" style="--i: 4ch">    <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">padded</span><span class="p">:</span></span><span class="ln" style="--i: 8ch">        <span class="n">send</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="n">ch</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 0ch"><span class="k">def</span><span class="w"> </span><span class="nf">box_is_lifted</span><span class="p">():</span></span><span class="ln" style="--i: 4ch">    <span class="k">return</span> <span class="n">obstacle_module</span><span class="o">.</span><span class="n">value</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span> <span class="c1"># 1 = no object 0 = detected sends a true or false to the function above</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 0ch"><span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">state</span><span class="p">):</span> <span class="c1"># what the LCD displays</span></span><span class="ln" style="--i: 4ch">    <span class="k">if</span> <span class="n">state</span> <span class="o">==</span> <span class="s2">"UNARMED"</span><span class="p">:</span></span><span class="ln" style="--i: 8ch">        <span class="n">lcd_print</span><span class="p">(</span><span class="s2">"UNARMED"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span><span class="ln" style="--i: 8ch">        <span class="n">lcd_print</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="k">elif</span> <span class="n">state</span> <span class="o">==</span> <span class="s2">"ARMED"</span><span class="p">:</span></span><span class="ln" style="--i: 8ch">        <span class="n">lcd_print</span><span class="p">(</span><span class="s2">"ARMED"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span><span class="ln" style="--i: 4ch">    <span class="k">elif</span> <span class="n">state</span> <span class="o">==</span> <span class="s2">"ALERT"</span><span class="p">:</span></span><span class="ln" style="--i: 8ch">        <span class="n">lcd_print</span><span class="p">(</span><span class="s2">"ALERT!"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 0ch"><span class="c1"># main program</span></span><span class="ln" style="--i: 0ch"><span class="n">green</span><span class="o">.</span><span class="n">off</span><span class="p">()</span> <span class="c1"># starts the components</span></span><span class="ln" style="--i: 0ch"><span class="n">red</span><span class="o">.</span><span class="n">off</span><span class="p">()</span></span><span class="ln" style="--i: 0ch"><span class="n">buzzer</span><span class="o">.</span><span class="n">off</span><span class="p">()</span></span><span class="ln" style="--i: 0ch"><span class="n">lcd_start</span><span class="p">()</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 0ch"><span class="n">state</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># starting values - state of the system and armed or unarmed status</span></span><span class="ln" style="--i: 0ch"><span class="n">armed</span> <span class="o">=</span> <span class="kc">False</span></span><span class="ln" style="--i: 0ch"><span class="n">last_reading</span> <span class="o">=</span> <span class="n">switch</span><span class="o">.</span><span class="n">value</span><span class="p">()</span> <span class="c1"># starting value for the switch (button)</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 0ch"><span class="k">while</span> <span class="kc">True</span><span class="p">:</span></span><span class="ln" style="--i: 4ch">    <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">()</span> <span class="c1"># function for time since turned on - the difference of this and blinkms makes the blinking sleep time without using sleep which pauses the entire program</span></span><span class="ln" style="--i: 4ch">    <span class="n">reading</span> <span class="o">=</span> <span class="n">switch</span><span class="o">.</span><span class="n">value</span><span class="p">()</span> <span class="c1"># reads the switch in this "if" branch</span></span><span class="ln" style="--i: 4ch">    <span class="k">if</span> <span class="n">reading</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">last_reading</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span> <span class="c1"># would mean switch is off</span></span><span class="ln" style="--i: 8ch">        <span class="n">armed</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">armed</span></span><span class="ln" style="--i: 4ch">    <span class="n">last_reading</span> <span class="o">=</span> <span class="n">reading</span> <span class="c1"># so that the last reading would actually become the reading it just did for when the button is pressed</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 4ch">    <span class="c1"># branch 1 - unarmed</span></span><span class="ln" style="--i: 4ch">    <span class="k">if</span> <span class="ow">not</span> <span class="n">armed</span><span class="p">:</span> <span class="c1"># switch off</span></span><span class="ln" style="--i: 8ch">        <span class="k">if</span> <span class="n">state</span> <span class="o">!=</span> <span class="s2">"UNARMED"</span><span class="p">:</span> <span class="c1"># if the state isnt unarmed state will turn into it</span></span><span class="ln" style="--i: 12ch">            <span class="n">state</span> <span class="o">=</span> <span class="s2">"UNARMED"</span></span><span class="ln" style="--i: 12ch">            <span class="n">green</span><span class="o">.</span><span class="n">off</span><span class="p">()</span></span><span class="ln" style="--i: 12ch">            <span class="n">red</span><span class="o">.</span><span class="n">off</span><span class="p">()</span></span><span class="ln" style="--i: 12ch">            <span class="n">buzzer</span><span class="o">.</span><span class="n">off</span><span class="p">()</span></span><span class="ln" style="--i: 12ch">            <span class="n">show</span><span class="p">(</span><span class="n">state</span><span class="p">)</span> <span class="c1"># displays state on lcd</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 4ch">    <span class="c1"># branch 2 - armed</span></span><span class="ln" style="--i: 4ch">    <span class="k">elif</span> <span class="n">state</span> <span class="o">!=</span> <span class="s2">"ALERT"</span><span class="p">:</span> <span class="c1"># when state isnt triggered but armed</span></span><span class="ln" style="--i: 8ch">        <span class="k">if</span> <span class="n">state</span> <span class="o">!=</span> <span class="s2">"ARMED"</span><span class="p">:</span></span><span class="ln" style="--i: 12ch">            <span class="n">state</span> <span class="o">=</span> <span class="s2">"ARMED"</span></span><span class="ln" style="--i: 12ch">            <span class="n">green</span><span class="o">.</span><span class="n">on</span><span class="p">()</span></span><span class="ln" style="--i: 12ch">            <span class="n">red</span><span class="o">.</span><span class="n">off</span><span class="p">()</span></span><span class="ln" style="--i: 12ch">            <span class="n">buzzer</span><span class="o">.</span><span class="n">off</span><span class="p">()</span></span><span class="ln" style="--i: 12ch">            <span class="n">show</span><span class="p">(</span><span class="n">state</span><span class="p">)</span></span><span class="ln" style="--i: 8ch">        <span class="c1"># start of branch 3</span></span><span class="ln" style="--i: 8ch">        <span class="k">if</span> <span class="n">box_is_lifted</span><span class="p">():</span> <span class="c1"># value of module changes, triggers alert mode</span></span><span class="ln" style="--i: 12ch">            <span class="n">state</span> <span class="o">=</span> <span class="s2">"ALERT"</span></span><span class="ln" style="--i: 12ch">            <span class="n">green</span><span class="o">.</span><span class="n">off</span><span class="p">()</span></span><span class="ln" style="--i: 12ch">            <span class="n">buzzer</span><span class="o">.</span><span class="n">on</span><span class="p">()</span></span><span class="ln" style="--i: 12ch">            <span class="n">show</span><span class="p">(</span><span class="n">state</span><span class="p">)</span></span><span class="ln" style="--i: 12ch">            <span class="n">last_blink</span> <span class="o">=</span> <span class="n">now</span> <span class="c1"># starts counting considering the led blink interval; resets the timer</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 4ch">    <span class="c1"># branch 3 - triggered</span></span><span class="ln" style="--i: 4ch">    <span class="k">else</span><span class="p">:</span></span><span class="ln" style="--i: 8ch">        <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">now</span><span class="p">,</span> <span class="n">last_blink</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">BLINK_MS</span><span class="p">:</span> <span class="c1"># checks whether the time between the last blink is greater than or equal to the interval</span></span><span class="ln" style="--i: 12ch">            <span class="n">red</span><span class="o">.</span><span class="n">toggle</span><span class="p">()</span></span><span class="ln" style="--i: 12ch">            <span class="n">last_blink</span> <span class="o">=</span> <span class="n">now</span></span><span class="ln" style="--i: 8ch">        <span class="k">if</span> <span class="ow">not</span> <span class="n">box_is_lifted</span><span class="p">():</span> <span class="c1"># box put back down</span></span><span class="ln" style="--i: 12ch">            <span class="n">red</span><span class="o">.</span><span class="n">off</span><span class="p">()</span></span><span class="ln" style="--i: 12ch">            <span class="n">state</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># reruns the while loop</span></span><span class="ln" style="--i: 0ch"> </span><span class="ln" style="--i: 4ch">    <span class="n">time</span><span class="o">.</span><span class="n">sleep_ms</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span> <span class="c1"># accounts for potential button error, clicks multiple times unintentionally without a buffer</span></span></code></pre></figure>
+    </section>
+
+
+  <footer>
+    Built with the class Project Portfolio Template <span class="mark">&#9679;</span> Northeastern University
+  </footer>
+
+  <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('nav a[data-section]'));
+      var sections = links
+        .map(function (l) { return document.getElementById(l.dataset.section); })
+        .filter(Boolean);
+      if (!sections.length) return;
+      var nav = document.querySelector('nav');
+      var byId = {};
+      links.forEach(function (l) { byId[l.dataset.section] = l; });
+      function center(link) {
+        if (nav.scrollWidth <= nav.clientWidth) return;
+        var left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+        nav.scrollTo({ left: left, behavior: 'smooth' });
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            links.forEach(function (l) { l.classList.remove('active'); });
+            var link = byId[entry.target.id];
+            link.classList.add('active');
+            center(link);
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+      sections.forEach(function (s) { observer.observe(s); });
+    })();
+    document.querySelectorAll('.code-block.long .more').forEach(function (btn) {
+      var block = btn.closest('.code-block');
+      var label = btn.textContent;
+      btn.addEventListener('click', function () {
+        var open = block.classList.toggle('open');
+        btn.textContent = open ? 'Show less' : label;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) block.scrollIntoView({ block: 'nearest' });
+      });
+    });
+  </script>
+</body>
+</html>
